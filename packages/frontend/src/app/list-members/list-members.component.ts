@@ -12,8 +12,7 @@ import { Functions, httpsCallable } from '@angular/fire/functions';
 import { User } from '../auth/auth.service';
 import { List } from '../shared/models';
 import { ConfirmDialogComponent, ConfirmDialogData } from '../shared/confirm-dialog/confirm-dialog.component';
-import { DialogService } from '../shared/dialog-service/dialog.service';
-import { AgentTokenDialogComponent, AgentTokenDialogData } from './agent-token-dialog.component';
+import { AgentCredentials, AgentTokenDialogComponent, AgentTokenDialogData } from './agent-token-dialog.component';
 
 export interface MemberInfo {
   uid: string;
@@ -59,7 +58,6 @@ export class ListMembersComponent {
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
-  private dialogService = inject(DialogService);
 
   @Input() user: User | null | undefined;
   @Input() listId: string | null = null;
@@ -69,7 +67,6 @@ export class ListMembersComponent {
 
   removing = signal<string | null>(null);
   cancellingInvite = signal<string | null>(null);
-  addingAgent = signal(false);
 
   get owner(): string {
     // Use owner field if present, otherwise fall back to first ACL member
@@ -89,38 +86,19 @@ export class ListMembersComponent {
     return memberUid.startsWith('agent_');
   }
 
-  async addAgent(): Promise<void> {
-    if (!this.listId || this.addingAgent()) return;
+  addAgent(): void {
+    const listId = this.listId;
+    if (!listId || !this.isOwner) return;
 
-    const nameDialog = this.dialogService.input({
-      data: {
-        title: $localize`:@@members.addAgent:Add agent`,
-        placeholder: $localize`:@@members.agentName:Name of the agent`,
-        actionLabel: $localize`:@@common.add:Add`,
-      },
+    const createAgent = httpsCallable<{ listId: string; name: string }, AgentCredentials>(
+      this.functions,
+      'createAgent'
+    );
+    this.dialog.open<AgentTokenDialogComponent, AgentTokenDialogData>(AgentTokenDialogComponent, {
+      width: '32rem',
+      maxWidth: 'calc(100vw - 2rem)',
+      data: { create: async name => (await createAgent({ listId, name })).data },
     });
-    const name = (await firstValueFrom(nameDialog.afterClosed()))?.trim();
-    if (!name) return;
-
-    this.addingAgent.set(true);
-    try {
-      const createAgent = httpsCallable<{ listId: string; name: string }, AgentTokenDialogData>(
-        this.functions,
-        'createAgent'
-      );
-      const { data } = await createAgent({ listId: this.listId, name });
-      // Only the button closes it: the token cannot be shown again
-      this.dialog.open(AgentTokenDialogComponent, { data, width: '32rem', disableClose: true });
-    } catch (err: unknown) {
-      console.error('Failed to add agent:', err);
-      this.snackBar.open(
-        $localize`:@@members.agentFailed:Failed to add the agent`,
-        $localize`:@@common.close:Close`,
-        { duration: 3000 }
-      );
-    } finally {
-      this.addingAgent.set(false);
-    }
   }
 
   canRemoveMember(memberUid: string): boolean {

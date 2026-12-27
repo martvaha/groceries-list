@@ -781,15 +781,15 @@
         <target>Agent lisatud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">30,32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentTokenMessage" datatype="html">
-        <source> Copy the token now, it is not shown again. Anyone who has it can see and change this list. Remove the agent to end its access. </source>
-        <target> Kopeeri võti kohe, seda rohkem ei näidata. Igaüks, kellel see on, saab nimekirja näha ja muuta. Ligipääsu lõpetamiseks eemalda agent. </target>
+        <source>You won’t see it again. Anyone with the token can view and change this list.</source>
+        <target>Seda rohkem ei näidata. Igaüks, kellel on võti, saab seda nimekirja vaadata ja muuta.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">23,26</context>
+          <context context-type="linenumber">66,69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentUrl" datatype="html">
@@ -797,7 +797,7 @@
         <target>MCP aadress</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentCopyUrl" datatype="html">
@@ -805,7 +805,7 @@
         <target>Kopeeri aadress</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">33,34</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentToken" datatype="html">
@@ -813,7 +813,7 @@
         <target>Võti</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">40,41</context>
+          <context context-type="linenumber">51,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentCopyToken" datatype="html">
@@ -821,7 +821,7 @@
         <target>Kopeeri võti</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.addAgent" datatype="html">
@@ -837,19 +837,75 @@
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentName" datatype="html">
-        <source>Name of the agent</source>
+        <source>Agent name</source>
         <target>Agendi nimi</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">73,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentSetup" datatype="html">
+        <source>Enter the MCP address and bearer token in your assistant’s settings.</source>
+        <target>Sisesta assistendi seadetes MCP aadress ja pääsuvõti (bearer token).</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentSaveToken" datatype="html">
+        <source>Copy the token before closing.</source>
+        <target>Kopeeri võti enne akna sulgemist.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">65,66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentDescription" datatype="html">
+        <source>An agent lets a voice assistant or another app work with this list only. It can view current and past items, add groceries and check items off.</source>
+        <target>Agent annab häälassistendile või muule rakendusele ligipääsu ainult sellele nimekirjale. Agent saab vaadata praeguseid ja varasemaid tooteid, lisada uusi ning märkida tooteid ostetuks.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">70,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentRevoke" datatype="html">
+        <source>To revoke access, remove the agent from the member list.</source>
+        <target>Ligipääsu lõpetamiseks eemalda agent liikmete hulgast.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentCreating" datatype="html">
+        <source>Creating credentials…</source>
+        <target>Loon pääsuandmeid…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">88,90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentCopied" datatype="html">
+        <source>Copied to clipboard</source>
+        <target>Kopeeritud lõikelauale</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="members.agentCopyFailed" datatype="html">
+        <source>Couldn’t copy. Select the text and copy it manually.</source>
+        <target>Kopeerimine ebaõnnestus. Vali tekst ja kopeeri see käsitsi.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.agentFailed" datatype="html">
         <source>Failed to add the agent</source>
         <target>Agendi lisamine ebaõnnestus</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
-          <context context-type="linenumber">117</context>
+          <context context-type="sourcefile">src/app/list-members/agent-token-dialog.component.ts</context>
+          <context context-type="linenumber">78,81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="members.you" datatype="html">
