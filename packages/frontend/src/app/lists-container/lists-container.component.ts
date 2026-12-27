@@ -1,7 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,25 +15,20 @@ import { FavoriteButtonComponent } from '../shared/favorite-button/favorite-butt
 
 @Component({
   standalone: true,
-  imports: [AsyncPipe, RouterLink, MatListModule, MatIconModule, MatButtonModule, MatMenuModule, FavoriteButtonComponent],
+  imports: [RouterLink, MatListModule, MatIconModule, MatButtonModule, MatMenuModule, FavoriteButtonComponent],
   selector: 'app-lists-container',
   templateUrl: './lists-container.component.html',
   styleUrls: ['./lists-container.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ListsContainerComponent implements OnInit {
+export class ListsContainerComponent {
   private dialogService = inject(DialogService);
   private store = inject<Store<State>>(Store);
 
   private user = this.store.selectSignal(selectUser);
 
-  lists$!: Observable<List[]>;
-  loading$!: Observable<boolean>;
-
-  ngOnInit() {
-    this.loading$ = this.store.select(selectLoading);
-    this.lists$ = this.store.select(selectAllLists);
-  }
+  lists = this.store.selectSignal(selectAllLists);
+  loading = this.store.selectSignal(selectLoading);
 
   isListFavorited(list: List): boolean {
     const user = this.user();

@@ -83,7 +83,7 @@ export const sendInviteEmail = onDocumentCreated(
     try {
       await sendMail(
         {
-          from: '"Groceries List" <info@groceries-list.com>',
+          from: config.emailFrom,
           to: inviteData.to,
           subject: 'Sinuga jagati nimekirja',
         },
@@ -346,7 +346,7 @@ export const requestInviteSignInLink = onCall(async (request) => {
   try {
     await sendMail(
       {
-        from: '"Groceries List" <info@groceries-list.com>',
+        from: config.emailFrom,
         to: inviteData.to,
         subject: 'Sinu sisselogimise link',
       },

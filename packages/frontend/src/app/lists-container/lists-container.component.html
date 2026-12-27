@@ -1,38 +1,54 @@
-<mat-nav-list class="list-container__nav-list">
-  @for (list of lists$ | async; track list) {
-    <a mat-list-item [routerLink]="['/home/list', list.id]">
-      <mat-icon matListItemIcon>{{ list.acl && list.acl.length > 1 ? 'folder_shared' : 'folder' }}</mat-icon>
-      <span matListItemTitle>{{ list.name }}</span>
-      <span matListItemMeta class="list-actions">
-        <app-favorite-button [favorite]="isListFavorited(list)" (favoriteToggle)="onToggleFavorite(list)" />
-        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="List actions" (click)="$event.preventDefault(); $event.stopPropagation()">
-          <mat-icon>more_vert</mat-icon>
-        </button>
-      </span>
-      <mat-menu #menu="matMenu">
-        <ng-template matMenuContent>
-          <button mat-menu-item class="mat-hint" [routerLink]="['/home/edit', list.id]">
-            <mat-icon>edit</mat-icon>
-            <span i18n="@@lists.edit">Edit</span>
+@if (lists().length) {
+  <mat-nav-list class="list-container__nav-list">
+    @for (list of lists(); track list) {
+      <a mat-list-item [routerLink]="['/home/list', list.id]">
+        <mat-icon matListItemIcon>{{ list.acl && list.acl.length > 1 ? 'folder_shared' : 'folder' }}</mat-icon>
+        <span matListItemTitle>{{ list.name }}</span>
+        <span matListItemMeta class="list-actions">
+          <app-favorite-button [favorite]="isListFavorited(list)" (favoriteToggle)="onToggleFavorite(list)" />
+          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="List actions" (click)="$event.preventDefault(); $event.stopPropagation()">
+            <mat-icon>more_vert</mat-icon>
           </button>
-          <button mat-menu-item color="accent" [routerLink]="['/home/share', list.id]">
-            <mat-icon>share</mat-icon>
-            <span i18n="@@lists.share">Share</span>
-          </button>
-          <button mat-menu-item [routerLink]="['/home/members', list.id]">
-            <mat-icon>group</mat-icon>
-            <span i18n="@@lists.members">Members</span>
-          </button>
-          <button mat-menu-item color="warn" (click)="deleteList(list)">
-            <mat-icon>delete</mat-icon>
-            <span i18n="@@lists.delete">Delete</span>
-          </button>
-        </ng-template>
-      </mat-menu>
-    </a>
-  }
-</mat-nav-list>
+        </span>
+        <mat-menu #menu="matMenu">
+          <ng-template matMenuContent>
+            <button mat-menu-item class="mat-hint" [routerLink]="['/home/edit', list.id]">
+              <mat-icon>edit</mat-icon>
+              <span i18n="@@lists.edit">Edit</span>
+            </button>
+            <button mat-menu-item color="accent" [routerLink]="['/home/share', list.id]">
+              <mat-icon>share</mat-icon>
+              <span i18n="@@lists.share">Share</span>
+            </button>
+            <button mat-menu-item [routerLink]="['/home/members', list.id]">
+              <mat-icon>group</mat-icon>
+              <span i18n="@@lists.members">Members</span>
+            </button>
+            <button mat-menu-item color="warn" (click)="deleteList(list)">
+              <mat-icon>delete</mat-icon>
+              <span i18n="@@lists.delete">Delete</span>
+            </button>
+          </ng-template>
+        </mat-menu>
+      </a>
+    }
+  </mat-nav-list>
 
-<button class="app__fab" mat-fab (click)="addList()">
-  <mat-icon class="mat-18">add</mat-icon>
-</button>
+  <button class="app__fab" mat-fab (click)="addList()" i18n-aria-label="@@lists.addTitle" aria-label="Add list">
+    <mat-icon class="mat-18">add</mat-icon>
+  </button>
+} @else if (!loading()) {
+  <div class="empty-state">
+    <div class="empty-state__art" aria-hidden="true">
+      <mat-icon class="empty-state__icon">shopping_basket</mat-icon>
+    </div>
+    <h2 class="empty-state__title" i18n="@@lists.emptyTitle">Your lists live here</h2>
+    <p class="empty-state__message" i18n="@@lists.emptyMessage">
+      Create your first grocery list, then share it with your household — everyone sees changes instantly.
+    </p>
+    <button mat-flat-button color="primary" class="empty-state__cta" (click)="addList()">
+      <mat-icon>add</mat-icon>
+      <span i18n="@@lists.emptyCta">Create your first list</span>
+    </button>
+  </div>
+}

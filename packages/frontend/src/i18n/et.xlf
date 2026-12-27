@@ -2,28 +2,180 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="et" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="auth.welcomeTitle" datatype="html">
-        <source>Welcome to <x id="INTERPOLATION" equiv-text="{{ appName }}"/>!</source>
-        <target>Tere tulemast <x id="INTERPOLATION" equiv-text="{{ appName }}"/> rakendusse!</target>
+      <trans-unit id="auth.heroTitle" datatype="html">
+        <source>One list for the whole household</source>
+        <target>Üks nimekiri kogu perele</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">2,3</context>
+          <context context-type="linenumber">6,8</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="auth.welcomeSubtitle" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ appName }}"/> helps you keep track of what needs to be bought from the store.</source>
-        <target><x id="INTERPOLATION" equiv-text="{{ appName }}"/> aitab sul koostada poe ostunimekirju.</target>
+      <trans-unit id="auth.heroSubtitle" datatype="html">
+        <source> Add groceries in seconds, share the list with your family, and watch items get checked off in real time. </source>
+        <target> Lisa ostud sekunditega, jaga nimekirja perega ja vaata, kuidas kirjed reaalajas tehtuks märgitakse. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">9,12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="auth.welcomeCta" datatype="html">
-        <source>Log in with Google and create your first shared list today!</source>
-        <target>Logi sisse Google'iga ja loo oma esimene jagatud nimekiri juba täna!</target>
+      <trans-unit id="auth.continueWithGoogle" datatype="html">
+        <source>Continue with Google</source>
+        <target>Jätka Google'iga</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">6,7</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureShare" datatype="html">
+        <source>Share lists with anyone</source>
+        <target>Jaga nimekirju kellega iganes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureSync" datatype="html">
+        <source>Changes sync instantly</source>
+        <target>Muudatused sünkroonitakse kohe</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureCategories" datatype="html">
+        <source>Items grouped by category</source>
+        <target>Kirjed jaotatud gruppidesse</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">45,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoListTitle" datatype="html">
+        <source>Weekend shop</source>
+        <target>Nädalavahetuse ostud</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagDairy" datatype="html">
+        <source>Dairy</source>
+        <target>Piimatooted</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemMilk" datatype="html">
+        <source>Milk</source>
+        <target>Piim</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemEggs" datatype="html">
+        <source>Eggs</source>
+        <target>Munad</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemAge" datatype="html">
+        <source>2d</source>
+        <target>2p</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">70,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagBakery" datatype="html">
+        <source>Bakery</source>
+        <target>Pagaritooted</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemBread" datatype="html">
+        <source>Sourdough bread</source>
+        <target>Juuretisega leib</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagProduce" datatype="html">
+        <source>Produce</source>
+        <target>Puuviljad</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemApples" datatype="html">
+        <source>Apples</source>
+        <target>Õunad</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagPantry" datatype="html">
+        <source>Pantry</source>
+        <target>Kuivained</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemCoffee" datatype="html">
+        <source>Coffee beans</source>
+        <target>Kohvioad</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="list.addToListPlaceholder" datatype="html">
+        <source>Add to list ...</source>
+        <target>Lisa nimekirja ...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">100,101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="common.add" datatype="html">
+        <source>Add</source>
+        <target>Lisa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">101,103</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/item-edit/item-edit.component.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
+          <context context-type="linenumber">153,154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.privacyPolicy" datatype="html">
+        <source>Privacy Policy</source>
+        <target>Privaatsus</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">108,111</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/sidenav-menu/sidenav-menu.component.html</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auth.accountExistsTitle" datatype="html">
@@ -88,14 +240,6 @@
           <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.privacyPolicy" datatype="html">
-        <source>Privacy Policy</source>
-        <target>Privaatsus</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/sidenav-menu/sidenav-menu.component.html</context>
-          <context context-type="linenumber">23,25</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="common.name" datatype="html">
         <source>Name</source>
         <target>Nimi</target>
@@ -149,7 +293,7 @@
         <target>Tagasi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/item-edit/item-edit-form/item-edit-form.component.html</context>
-          <context context-type="linenumber">43,45</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
@@ -161,23 +305,11 @@
         <target>Salvesta</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/item-edit/item-edit-form/item-edit-form.component.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">49,51</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.html</context>
           <context context-type="linenumber">16,19</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="common.add" datatype="html">
-        <source>Add</source>
-        <target>Lisa</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/item-edit/item-edit.component.ts</context>
-          <context context-type="linenumber">62</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
-          <context context-type="linenumber">153,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="itemEdit.addGroupTitle" datatype="html">
@@ -394,7 +526,7 @@
       </trans-unit>
       <trans-unit id="members.listNotFoundTitle" datatype="html">
         <source>List not found</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Nimekirja ei leitud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">11,12</context>
@@ -402,7 +534,7 @@
       </trans-unit>
       <trans-unit id="members.listNotFoundMessage" datatype="html">
         <source>This list doesn't exist or you don't have access to it.</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Seda nimekirja pole olemas või puudub sul sellele ligipääs.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">12,17</context>
@@ -410,7 +542,7 @@
       </trans-unit>
       <trans-unit id="members.currentTitle" datatype="html">
         <source>Current Members (<x id="INTERPOLATION" equiv-text="{{ members.length }}"/>)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Praegused liikmed (<x id="INTERPOLATION" equiv-text="{{ members.length }}"/>)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">19,20</context>
@@ -418,7 +550,7 @@
       </trans-unit>
       <trans-unit id="members.ownerBadge" datatype="html">
         <source>(Owner)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>(Omanik)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">27,29</context>
@@ -426,7 +558,7 @@
       </trans-unit>
       <trans-unit id="members.pendingTitle" datatype="html">
         <source>Pending Invitations (<x id="INTERPOLATION" equiv-text="{{ activeInvites.length }}"/>)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Ootel kutsed (<x id="INTERPOLATION" equiv-text="{{ activeInvites.length }}"/>)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">52,53</context>
@@ -434,7 +566,7 @@
       </trans-unit>
       <trans-unit id="members.expiredTitle" datatype="html">
         <source>Expired Invitations (<x id="INTERPOLATION" equiv-text="{{ expiredInvites.length }}"/>)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Aegunud kutsed (<x id="INTERPOLATION" equiv-text="{{ expiredInvites.length }}"/>)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">81,82</context>
@@ -442,7 +574,7 @@
       </trans-unit>
       <trans-unit id="members.expiredBadge" datatype="html">
         <source>(Expired)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>(Aegunud)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">88,90</context>
@@ -450,7 +582,7 @@
       </trans-unit>
       <trans-unit id="members.inviteMore" datatype="html">
         <source>Invite More</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutsu veel</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
           <context context-type="linenumber">115,118</context>
@@ -458,7 +590,7 @@
       </trans-unit>
       <trans-unit id="members.leaveTitle" datatype="html">
         <source>Leave list?</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Lahku nimekirjast?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">101</context>
@@ -466,7 +598,7 @@
       </trans-unit>
       <trans-unit id="members.leaveMessage" datatype="html">
         <source>Are you sure you want to leave this list? You will lose access to all items.</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Oled sa kindel, et soovid nimekirjast lahkuda? Kaotad ligipääsu kõikidele kirjetele.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">102</context>
@@ -474,7 +606,7 @@
       </trans-unit>
       <trans-unit id="members.leaveConfirm" datatype="html">
         <source>Leave</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Lahku</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">103</context>
@@ -482,7 +614,7 @@
       </trans-unit>
       <trans-unit id="common.cancel" datatype="html">
         <source>Cancel</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Tühista</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">104</context>
@@ -494,7 +626,7 @@
       </trans-unit>
       <trans-unit id="members.removeTitle" datatype="html">
         <source>Remove member?</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Eemalda liige?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">108</context>
@@ -502,7 +634,7 @@
       </trans-unit>
       <trans-unit id="members.removeMessage" datatype="html">
         <source>Are you sure you want to remove <x id="member" equiv-text="memberLabel"/> from this list?</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Oled sa kindel, et soovid liikme <x id="member" equiv-text="memberLabel"/> nimekirjast eemaldada?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">109</context>
@@ -510,7 +642,7 @@
       </trans-unit>
       <trans-unit id="members.removeConfirm" datatype="html">
         <source>Remove</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Eemalda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">110</context>
@@ -518,7 +650,7 @@
       </trans-unit>
       <trans-unit id="members.left" datatype="html">
         <source>You have left the list</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Oled nimekirjast lahkunud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">142</context>
@@ -526,7 +658,7 @@
       </trans-unit>
       <trans-unit id="members.removed" datatype="html">
         <source>Member removed</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Liige eemaldatud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">143</context>
@@ -534,7 +666,7 @@
       </trans-unit>
       <trans-unit id="common.close" datatype="html">
         <source>Close</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Sulge</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">144</context>
@@ -574,7 +706,7 @@
       </trans-unit>
       <trans-unit id="members.permissionDenied" datatype="html">
         <source>You don't have permission to remove this member</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Sul pole õigust seda liiget eemaldada</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">164</context>
@@ -582,7 +714,7 @@
       </trans-unit>
       <trans-unit id="members.cannotRemoveLast" datatype="html">
         <source>Cannot remove the last member</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Viimast liiget ei saa eemaldada</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">167</context>
@@ -590,7 +722,7 @@
       </trans-unit>
       <trans-unit id="members.removeFailed" datatype="html">
         <source>Failed to remove member</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Liikme eemaldamine ebaõnnestus</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">169</context>
@@ -598,7 +730,7 @@
       </trans-unit>
       <trans-unit id="members.cancelInviteTitle" datatype="html">
         <source>Cancel invitation?</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Tühista kutse?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">174</context>
@@ -606,7 +738,7 @@
       </trans-unit>
       <trans-unit id="members.cancelInviteMessage" datatype="html">
         <source>Are you sure you want to cancel the invitation to <x id="email" equiv-text="invite.to"/>?</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Oled sa kindel, et soovid kutse aadressile <x id="email" equiv-text="invite.to"/> tühistada?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">175</context>
@@ -614,7 +746,7 @@
       </trans-unit>
       <trans-unit id="members.cancelInviteConfirm" datatype="html">
         <source>Cancel Invitation</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Tühista kutse</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">176</context>
@@ -622,7 +754,7 @@
       </trans-unit>
       <trans-unit id="common.back" datatype="html">
         <source>Back</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Tagasi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">177</context>
@@ -630,7 +762,7 @@
       </trans-unit>
       <trans-unit id="members.inviteCancelled" datatype="html">
         <source>Invitation cancelled</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutse tühistatud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">202</context>
@@ -638,7 +770,7 @@
       </trans-unit>
       <trans-unit id="members.cancelFailed" datatype="html">
         <source>Failed to cancel invitation</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutse tühistamine ebaõnnestus</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">209</context>
@@ -646,7 +778,7 @@
       </trans-unit>
       <trans-unit id="members.you" datatype="html">
         <source>You</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Sina</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.ts</context>
           <context context-type="linenumber">220</context>
@@ -662,7 +794,7 @@
       </trans-unit>
       <trans-unit id="share.shareButton" datatype="html">
         <source> Share </source>
-        <target>TODO: add Estonian translation</target>
+        <target> Jaga </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.html</context>
           <context context-type="linenumber">43,46</context>
@@ -670,7 +802,7 @@
       </trans-unit>
       <trans-unit id="share.tooMany" datatype="html">
         <source>Maximum <x id="max" equiv-text="MAX_INVITES_PER_BATCH"/> invitations per batch</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Korraga saab saata kuni <x id="max" equiv-text="MAX_INVITES_PER_BATCH"/> kutset</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">135</context>
@@ -678,7 +810,7 @@
       </trans-unit>
       <trans-unit id="share.alreadyInvited" datatype="html">
         <source><x id="count" equiv-text="alreadyInvited.length"/> already invited</source>
-        <target>TODO: add Estonian translation</target>
+        <target><x id="count" equiv-text="alreadyInvited.length"/> on juba kutsutud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">161</context>
@@ -686,7 +818,7 @@
       </trans-unit>
       <trans-unit id="share.alreadyMembers" datatype="html">
         <source><x id="count" equiv-text="alreadyMembers.length"/> already members</source>
-        <target>TODO: add Estonian translation</target>
+        <target><x id="count" equiv-text="alreadyMembers.length"/> on juba liikmed</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">164</context>
@@ -694,7 +826,7 @@
       </trans-unit>
       <trans-unit id="share.success" datatype="html">
         <source>Invitation sent to <x id="count" equiv-text="created.length"/> recipient(s)</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutse saadetud <x id="count" equiv-text="created.length"/> saajale</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">183</context>
@@ -702,7 +834,7 @@
       </trans-unit>
       <trans-unit id="share.error" datatype="html">
         <source>Failed to send invitations</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutsete saatmine ebaõnnestus</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">202</context>
@@ -710,7 +842,7 @@
       </trans-unit>
       <trans-unit id="share.permissionDenied" datatype="html">
         <source>You don't have permission to invite people to this list</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Sul pole õigust sellesse nimekirja inimesi kutsuda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">215</context>
@@ -718,7 +850,7 @@
       </trans-unit>
       <trans-unit id="share.listNotFound" datatype="html">
         <source>List not found</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Nimekirja ei leitud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">218</context>
@@ -726,7 +858,7 @@
       </trans-unit>
       <trans-unit id="share.invalidInput" datatype="html">
         <source>Invalid input. Please check the email addresses</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Vigane sisend. Palun kontrolli e-posti aadresse</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">221</context>
@@ -734,7 +866,7 @@
       </trans-unit>
       <trans-unit id="share.networkError" datatype="html">
         <source>Network error. Please check your connection and try again</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Võrguviga. Palun kontrolli ühendust ja proovi uuesti</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">224</context>
@@ -742,7 +874,7 @@
       </trans-unit>
       <trans-unit id="share.unauthenticated" datatype="html">
         <source>Please sign in to send invitations</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutsete saatmiseks logi sisse</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">227</context>
@@ -750,7 +882,7 @@
       </trans-unit>
       <trans-unit id="share.genericError" datatype="html">
         <source>Failed to send invitations. Please try again</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kutsete saatmine ebaõnnestus. Palun proovi uuesti</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-share/list-share.component.ts</context>
           <context context-type="linenumber">229</context>
@@ -765,7 +897,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">333</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.addedAgoTooltip" datatype="html">
@@ -776,17 +908,9 @@
           <context context-type="linenumber">80,81</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="list.addToListPlaceholder" datatype="html">
-        <source>Add to list ...</source>
-        <target>Lisa nimekirja ...</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
-          <context context-type="linenumber">124,125</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="list.clearInput" datatype="html">
         <source>Clear input</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Tühjenda sisend</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
           <context context-type="linenumber">131</context>
@@ -801,7 +925,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">398</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageDays" datatype="html">
@@ -809,7 +933,7 @@
         <target><x id="PH" equiv-text="days"/>p</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">320</context>
+          <context context-type="linenumber">334</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageHours" datatype="html">
@@ -817,7 +941,7 @@
         <target><x id="PH" equiv-text="hours"/>t</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">321</context>
+          <context context-type="linenumber">335</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageMinutes" datatype="html">
@@ -825,7 +949,7 @@
         <target><x id="PH" equiv-text="Math.max(minutes, 1)"/>min</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">322</context>
+          <context context-type="linenumber">336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.markJustAddedConfirmWithDate" datatype="html">
@@ -833,7 +957,7 @@
         <target>See kirje lisati nimekirja <x id="INTERPOLATION" equiv-text="formatDate(added, 'dd.MM HH:mm', this.locale)"/>. Oled sa kindel, et soovid kirje äsja lisatuks märkida?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">328</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.markJustAddedConfirm" datatype="html">
@@ -841,7 +965,7 @@
         <target>Oled sa kindel, et soovid kirje äsja lisatuks märkida?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">329</context>
+          <context context-type="linenumber">343</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.itemDone" datatype="html">
@@ -849,7 +973,7 @@
         <target><x id="PH" equiv-text="item.name"/> märgitud!</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.revert" datatype="html">
@@ -857,7 +981,7 @@
         <target>Võta tagasi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">365</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.noInactiveItems" datatype="html">
@@ -865,7 +989,7 @@
         <target>Inaktiivseid kirjeid pole!</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">371</context>
+          <context context-type="linenumber">390</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.ok" datatype="html">
@@ -874,7 +998,7 @@
         <note priority="1" from="meaning">confirm</note>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">371</context>
+          <context context-type="linenumber">391</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/dialog-service/info-dialog.component.ts</context>
@@ -890,7 +1014,7 @@
         <target>Oled sa kindel, et soovid kõik kirjed aktiivseks märkida?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.edit" datatype="html">
@@ -898,7 +1022,7 @@
         <target>Muuda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.share" datatype="html">
@@ -906,15 +1030,15 @@
         <target>Jaga</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">20,21</context>
+          <context context-type="linenumber">21,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.members" datatype="html">
         <source>Members</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Liikmed</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">24,26</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.delete" datatype="html">
@@ -922,15 +1046,43 @@
         <target>Kustuta</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.addTitle" datatype="html">
         <source>Add list</source>
         <target>Lisa nimekiri</target>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyTitle" datatype="html">
+        <source>Your lists live here</source>
+        <target>Sinu nimekirjad elavad siin</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyMessage" datatype="html">
+        <source> Create your first grocery list, then share it with your household — everyone sees changes instantly. </source>
+        <target> Loo oma esimene ostunimekiri ja jaga seda perega — kõik näevad muudatusi kohe. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyCta" datatype="html">
+        <source>Create your first list</source>
+        <target>Loo oma esimene nimekiri</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">51,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.titleLabel" datatype="html">
@@ -938,7 +1090,7 @@
         <target>Nimekirja pealkiri</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.removeTitle" datatype="html">
@@ -946,7 +1098,7 @@
         <target>Kustuta nimekiri</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.removeMessage" datatype="html">
@@ -954,12 +1106,12 @@
         <target>Oled sa kindel, et soovid nimekirja &quot;<x id="PH" equiv-text="list.name"/>&quot; kustutada?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profile.displayName" datatype="html">
         <source>Display Name</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kuvatav nimi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.html</context>
           <context context-type="linenumber">3,4</context>
@@ -967,7 +1119,7 @@
       </trans-unit>
       <trans-unit id="profile.displayNameHint" datatype="html">
         <source>Shown to other members in shared lists</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Nähtav teistele jagatud nimekirjade liikmetele</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.html</context>
           <context context-type="linenumber">5,7</context>
@@ -1039,7 +1191,7 @@
       </trans-unit>
       <trans-unit id="profile.nameSaved" datatype="html">
         <source>Display name saved</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kuvatav nimi salvestatud</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.ts</context>
           <context context-type="linenumber">118</context>
@@ -1047,7 +1199,7 @@
       </trans-unit>
       <trans-unit id="profile.nameSaveFailed" datatype="html">
         <source>Failed to save display name</source>
-        <target>TODO: add Estonian translation</target>
+        <target>Kuvatava nime salvestamine ebaõnnestus</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.ts</context>
           <context context-type="linenumber">125</context>
@@ -1074,7 +1226,7 @@
         <target>1 päev</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.days" datatype="html">
@@ -1082,7 +1234,7 @@
         <target><x id="INTERPOLATION" equiv-text="days"/> päeva</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.hour" datatype="html">
@@ -1090,7 +1242,7 @@
         <target>1 tund</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.hours" datatype="html">
@@ -1098,7 +1250,7 @@
         <target><x id="INTERPOLATION" equiv-text="hours"/> tundi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.minute" datatype="html">
@@ -1106,7 +1258,7 @@
         <target>1 minut</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.minutes" datatype="html">
@@ -1114,7 +1266,7 @@
         <target><x id="INTERPOLATION" equiv-text="minutes"/> minutit</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.unsupported" datatype="html">
@@ -1122,7 +1274,7 @@
         <target>Veebilehitseja ei toeta taustauuendusi. Lihtsalt värskenda lehte, et saada uusim versioon.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.reload" datatype="html">
@@ -1130,7 +1282,7 @@
         <target>Värskenda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.available" datatype="html">
@@ -1138,7 +1290,7 @@
         <target>Uus versioon on saadaval</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.action" datatype="html">
@@ -1146,7 +1298,7 @@
         <target>Uuenda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="groups.other" datatype="html">
@@ -1154,7 +1306,7 @@
         <target>Muu</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.reducer.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.refresh" datatype="html">

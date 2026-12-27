@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { canActivate, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
+import { canActivate, redirectLoggedInTo, redirectUnauthorizedTo } from '@angular/fire/auth-guard';
 
 import { HomeComponent } from './home/home.component';
 import { AuthComponent } from './auth/auth.component';
@@ -20,7 +20,12 @@ export const routes: Routes = [
         component: ListsContainerComponent,
         ...canActivate(() => redirectUnauthorizedTo(['home', 'login'])),
       },
-      { path: 'login', component: AuthComponent },
+      {
+        // Logged-in users have no business on the login page: send them to their lists.
+        path: 'login',
+        component: AuthComponent,
+        ...canActivate(() => redirectLoggedInTo(['home', 'lists'])),
+      },
       {
         path: 'list',
         ...canActivate(() => redirectUnauthorizedTo(['home', 'login'])),

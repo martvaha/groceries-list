@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, effect, inject, viewChild } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { MediaMatcher } from '@angular/cdk/layout';
@@ -51,10 +51,22 @@ export class HomeComponent implements OnInit, OnDestroy {
   public user$!: Observable<User | null | undefined>;
   public title$!: Observable<string>;
   public lists$!: Observable<List[]>;
-  private mediaListener = () => this.toggleSidenav(this.shouldSidenavBeOpen());
+  private mediaListener = () => this.syncSidenav();
+  private userSignal = this.store.selectSignal(selectUser);
 
   constructor() {
     this.icons.addSvgIcon('flogo', this.sanitizer.bypassSecurityTrustResourceUrl('assets/flogo.svg'));
+    // Logged-out visitors land on the login hero; a pinned-open sidenav with
+    // nothing useful in it only shrinks that page, so keep it closed for them.
+    effect(() => {
+      this.userSignal();
+      this.syncSidenav();
+    });
+  }
+
+  private syncSidenav() {
+    this.opened = !!this.userSignal() && this.shouldSidenavBeOpen();
+    this.changeDetectorRef.markForCheck();
   }
 
   ngOnInit() {
@@ -64,7 +76,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     } else if (typeof this.mobileQuery.addListener === 'function') {
       this.mobileQuery.addListener(this.mediaListener);
     }
-    this.opened = this.shouldSidenavBeOpen();
     this.user$ = this.store.select(selectUser);
     this.store.dispatch(loadLists());
     this.title$ = this.titleService.title$;

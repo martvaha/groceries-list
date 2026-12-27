@@ -13,3 +13,44 @@
   display: flex;
   align-items: center;
 }
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.empty-state__art {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 169, 244, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.empty-state__icon {
+  font-size: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #0288d1;
+}
+
+.empty-state__title {
+  margin: 0 0 0.5rem;
+}
+
+.empty-state__message {
+  margin: 0 0 1.75rem;
+  opacity: 0.7;
+  line-height: 1.6;
+  text-wrap: pretty;
+}

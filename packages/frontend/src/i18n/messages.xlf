@@ -2,25 +2,160 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="auth.welcomeTitle" datatype="html">
-        <source>Welcome to <x id="INTERPOLATION" equiv-text="{{ appName }}"/>!</source>
+      <trans-unit id="auth.heroTitle" datatype="html">
+        <source>One list for the whole household</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">2,3</context>
+          <context context-type="linenumber">6,8</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="auth.welcomeSubtitle" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ appName }}"/> helps you keep track of what needs to be bought from the store.</source>
+      <trans-unit id="auth.heroSubtitle" datatype="html">
+        <source> Add groceries in seconds, share the list with your family, and watch items get checked off in real time. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">5,6</context>
+          <context context-type="linenumber">9,12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="auth.welcomeCta" datatype="html">
-        <source>Log in with Google and create your first shared list today!</source>
+      <trans-unit id="auth.continueWithGoogle" datatype="html">
+        <source>Continue with Google</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth.component.html</context>
-          <context context-type="linenumber">6,7</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureShare" datatype="html">
+        <source>Share lists with anyone</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureSync" datatype="html">
+        <source>Changes sync instantly</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.featureCategories" datatype="html">
+        <source>Items grouped by category</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">45,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoListTitle" datatype="html">
+        <source>Weekend shop</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagDairy" datatype="html">
+        <source>Dairy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemMilk" datatype="html">
+        <source>Milk</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemEggs" datatype="html">
+        <source>Eggs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemAge" datatype="html">
+        <source>2d</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">70,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagBakery" datatype="html">
+        <source>Bakery</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemBread" datatype="html">
+        <source>Sourdough bread</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagProduce" datatype="html">
+        <source>Produce</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemApples" datatype="html">
+        <source>Apples</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoTagPantry" datatype="html">
+        <source>Pantry</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="auth.demoItemCoffee" datatype="html">
+        <source>Coffee beans</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="list.addToListPlaceholder" datatype="html">
+        <source>Add to list ...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">100,101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="common.add" datatype="html">
+        <source>Add</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">101,103</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/item-edit/item-edit.component.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
+          <context context-type="linenumber">153,154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.privacyPolicy" datatype="html">
+        <source>Privacy Policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth.component.html</context>
+          <context context-type="linenumber">108,111</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/sidenav-menu/sidenav-menu.component.html</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="auth.accountExistsTitle" datatype="html">
@@ -79,13 +214,6 @@
           <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="nav.privacyPolicy" datatype="html">
-        <source>Privacy Policy</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/sidenav-menu/sidenav-menu.component.html</context>
-          <context context-type="linenumber">23,25</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="common.name" datatype="html">
         <source>Name</source>
         <context-group purpose="location">
@@ -133,7 +261,7 @@
         <source>Back</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/item-edit/item-edit-form/item-edit-form.component.html</context>
-          <context context-type="linenumber">43,45</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-members/list-members.component.html</context>
@@ -144,22 +272,11 @@
         <source>Save</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/item-edit/item-edit-form/item-edit-form.component.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">49,51</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-container/profile-container.component.html</context>
           <context context-type="linenumber">16,19</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="common.add" datatype="html">
-        <source>Add</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/item-edit/item-edit.component.ts</context>
-          <context context-type="linenumber">62</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
-          <context context-type="linenumber">153,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="itemEdit.addGroupTitle" datatype="html">
@@ -680,7 +797,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">333</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.addedAgoTooltip" datatype="html">
@@ -688,13 +805,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
           <context context-type="linenumber">80,81</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="list.addToListPlaceholder" datatype="html">
-        <source>Add to list ...</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/list/list-container/list-container.component.html</context>
-          <context context-type="linenumber">124,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.clearInput" datatype="html">
@@ -712,70 +822,70 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">398</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageDays" datatype="html">
         <source><x id="PH" equiv-text="days"/>d</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">320</context>
+          <context context-type="linenumber">334</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageHours" datatype="html">
         <source><x id="PH" equiv-text="hours"/>h</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">321</context>
+          <context context-type="linenumber">335</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.ageMinutes" datatype="html">
         <source><x id="PH" equiv-text="Math.max(minutes, 1)"/>m</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">322</context>
+          <context context-type="linenumber">336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.markJustAddedConfirmWithDate" datatype="html">
         <source>This item was added to the list on <x id="INTERPOLATION" equiv-text="formatDate(added, &apos;dd.MM HH:mm&apos;, this.locale)"/>. Are you sure you want to mark the item as just added?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">328</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.markJustAddedConfirm" datatype="html">
         <source>Are you sure you want to mark the item as just added?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">329</context>
+          <context context-type="linenumber">343</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.itemDone" datatype="html">
         <source><x id="PH" equiv-text="item.name"/> done!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.revert" datatype="html">
         <source>Revert</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">365</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.noInactiveItems" datatype="html">
         <source>No inactive items left!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">371</context>
+          <context context-type="linenumber">390</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.ok" datatype="html">
         <source>OK</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">371</context>
+          <context context-type="linenumber">391</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/dialog-service/info-dialog.component.ts</context>
@@ -791,63 +901,88 @@
         <source>Are you sure you want to reactivate all items?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list/list-container/list-container.component.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.edit" datatype="html">
         <source>Edit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.share" datatype="html">
         <source>Share</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">20,21</context>
+          <context context-type="linenumber">21,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.members" datatype="html">
         <source>Members</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">24,26</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.delete" datatype="html">
         <source>Delete</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.addTitle" datatype="html">
         <source>Add list</source>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyTitle" datatype="html">
+        <source>Your lists live here</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyMessage" datatype="html">
+        <source> Create your first grocery list, then share it with your household — everyone sees changes instantly. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lists.emptyCta" datatype="html">
+        <source>Create your first list</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lists-container/lists-container.component.html</context>
+          <context context-type="linenumber">51,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.titleLabel" datatype="html">
         <source>List title</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.removeTitle" datatype="html">
         <source>Remove list</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="lists.removeMessage" datatype="html">
         <source>Are you sure you want to remove &quot;<x id="PH" equiv-text="list.name"/>&quot;?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lists-container/lists-container.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profile.displayName" datatype="html">
@@ -952,77 +1087,77 @@
         <source>1 day</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.days" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="days"/> days</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.hour" datatype="html">
         <source>1 hour</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.hours" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="hours"/> hours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.minute" datatype="html">
         <source>1 minute</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duration.minutes" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="minutes"/> minutes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/duration.pipe.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.unsupported" datatype="html">
         <source>Browser does not support background updates. Just reload the page to get the latest version.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.reload" datatype="html">
         <source>Reload</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.available" datatype="html">
         <source>New version available</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="update.action" datatype="html">
         <source>Update</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.effects.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="groups.other" datatype="html">
         <source>Other</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/state/app.reducer.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="list.refresh" datatype="html">

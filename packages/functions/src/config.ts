@@ -23,8 +23,11 @@ const envSchema = z.object({
   EMAIL_ENABLED: z.enum(['true', 'false']).default('true'),
   EMAIL_TEST_RECIPIENT: z.string().optional().default(''),
 
-  // App
-  APP_DOMAIN: z.url().default('https://groceries-list.com'),
+  EMAIL_FROM: z.string().default('"Groceries List" <info@kalaranna.app>'),
+
+  // App (defaults per project when unset, since CI deploys without .env files)
+  APP_DOMAIN: z.url().optional(),
+  GCLOUD_PROJECT: z.string().optional(),
 
   // Comma-separated list of admin user UIDs allowed to run privileged callables (e.g. migrateProfiles)
   ADMIN_UIDS: z.string().optional().default(''),
@@ -32,6 +35,12 @@ const envSchema = z.object({
   // Node
   NODE_ENV: z.string().optional(),
 });
+
+const DEFAULT_APP_DOMAINS: Record<string, string> = {
+  'groceries-list-production': 'https://shop.kalaranna.app',
+  'com-groceries-list': 'https://shop-test.kalaranna.app',
+  'groceries-list-dev': 'https://groceries-list-dev.web.app',
+};
 
 // Lazy-load and cache validated env to avoid failing during Firebase's analysis phase
 let cachedEnv: z.infer<typeof envSchema> | null = null;
@@ -61,7 +70,9 @@ export function getConfig() {
     sendEmail: env.EMAIL_ENABLED !== 'false',
     sendEmailTo: env.EMAIL_TEST_RECIPIENT ? [env.EMAIL_TEST_RECIPIENT] : [],
     disableTemplateCache: env.NODE_ENV !== 'production',
-    baseDomain: env.APP_DOMAIN,
+    emailFrom: env.EMAIL_FROM,
+    baseDomain:
+      env.APP_DOMAIN ?? DEFAULT_APP_DOMAINS[env.GCLOUD_PROJECT ?? ''] ?? DEFAULT_APP_DOMAINS['groceries-list-production'],
     adminUids: env.ADMIN_UIDS.split(',')
       .map((uid) => uid.trim())
       .filter(Boolean),

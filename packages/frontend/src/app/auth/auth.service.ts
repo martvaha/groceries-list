@@ -65,8 +65,10 @@ export class AuthService {
   signOut(redirect?: string | string[]) {
     this.userSubject.next(null);
     return runInInjectionContext(this.injector, () => {
+      // Sign out before navigating: the login route's redirectLoggedInTo guard
+      // would otherwise see a still-authenticated user and bounce back to lists.
       if (redirect) {
-        return this.redirect(redirect).then(() => signOut(this.auth));
+        return signOut(this.auth).then(() => this.redirect(redirect));
       } else {
         return signOut(this.auth);
       }

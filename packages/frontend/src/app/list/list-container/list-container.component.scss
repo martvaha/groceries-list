@@ -39,6 +39,12 @@
   flex: 1 1 auto;
 }
 
+.list-container__add-button {
+  --mat-button-filled-container-height: 3.5rem;
+
+  flex-shrink: 0;
+}
+
 .lists-container__search-items {
   display: flex;
   flex-direction: column;

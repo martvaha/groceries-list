@@ -150,7 +150,16 @@
         }
       </mat-autocomplete>
     </mat-form-field>
-    <button mat-raised-button type="submit" color="primary" [disabled]="!inputForm.valid" i18n="@@common.add">Add</button>
+    <button
+      class="list-container__add-button"
+      mat-raised-button
+      type="submit"
+      color="primary"
+      [disabled]="!inputForm.valid"
+      i18n="@@common.add"
+    >
+      Add
+    </button>
     @if (inactiveItems$ | async; as inactiveItems) {
       @if (inactiveItems && inactiveItems.length <= 40) {
         <button class="extra-actions-button" mat-icon-button [matMenuTriggerFor]="menu" aria-label="Extra actions">

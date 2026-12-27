@@ -1,41 +1,462 @@
-@use '../../theme.scss' as *;
+// Landing/login hero. This page is the app's shop window, so unlike in-app
+// surfaces it owns its colors — all derived from the brand sky-blue family.
+$ink: #0c3a52; // dark petrol — headings and primary text
+$ink-soft: #48657a; // secondary text
+$brand: #03a9f4;
+$brand-deep: #0288d1;
+$wash-top: #eaf7fe; // page gradient, blue 50 territory
 
 :host {
   flex: 1;
-  padding-top: 2rem;
-  ::ng-deep .mat-raised-button.mat-primary {
-    background-color: $facebook-color;
-  }
-  text-align: center;
-}
-
-.container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex: 1;
-  height: 100%;
 }
 
-.welcome {
-  margin-top: 3rem;
-  padding: 3rem 1rem;
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(38rem 24rem at 85% -5%, rgba(3, 169, 244, 0.14), transparent 65%),
+    radial-gradient(30rem 20rem at -10% 100%, rgba(124, 77, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, $wash-top 0%, #ffffff 70%);
+  color: $ink;
+}
+
+.hero__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1.25rem, 5vw, 4rem);
+  max-width: 68rem;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 28rem;
+}
+
+.hero__brand-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  margin-bottom: clamp(1.25rem, 4vh, 2rem);
+  box-shadow: 0 4px 12px rgba(3, 169, 244, 0.28);
+}
+
+.hero__title {
+  font-family: 'Nunito', Roboto, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.125rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: $ink;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: $ink-soft;
+  margin: 0 0 2rem;
+  text-wrap: pretty;
+}
+
+// Google-branded sign-in button (per Google identity guidelines: white,
+// bordered, Roboto medium, official multicolor G).
+.google-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.5rem;
+  height: 3.25rem;
+  border: 1px solid #dadce0;
+  border-radius: 1.625rem;
+  background: #ffffff;
+  font-family: Roboto, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #3c4043;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(12, 58, 82, 0.1), 0 8px 24px rgba(3, 169, 244, 0.18);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(12, 58, 82, 0.12), 0 12px 32px rgba(3, 169, 244, 0.26);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(12, 58, 82, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.google-button__logo {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.hero__features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 2.25rem 0 0;
+}
+
+.hero__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: $ink-soft;
+}
+
+.hero__feature-icon {
+  font-size: 1.125rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: $brand-deep;
+  background: rgba(3, 169, 244, 0.12);
+}
+
+// ----- Demo list card (the signature element) --------------------------------
+// A miniature of the real list screen, so colors below mirror the app's light
+// Material theme (primary toolbar, subheaders, checkboxes, add composer)
+// rather than the hero's own palette.
+
+$demo-text: rgba(0, 0, 0, 0.87); // Material list item text
+$demo-secondary: rgba(0, 0, 0, 0.54); // subheaders, checkbox borders
+$demo-hint: rgba(0, 0, 0, 0.38); // edit icons, placeholder
+$demo-divider: rgba(0, 0, 0, 0.12);
+
+.hero__demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-card {
+  width: 19.5rem;
+  background: #ffffff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(12, 58, 82, 0.08),
+    0 24px 48px -12px rgba(12, 58, 82, 0.22);
+  transform: rotate(2deg);
+  animation: card-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+// Mirrors the app's primary-colored mat-toolbar: menu, list title, avatar.
+.demo-card__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  height: 3.25rem;
+  background: $brand;
   color: #ffffff;
-  display: flex;
-  flex: 1;
-  align-items: center;
-  flex-direction: column;
-  width: calc(100% - 2rem);
-  background-color: #05a9f4;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
-.facebook {
-  margin: 1rem 0;
-  mat-icon {
-    padding-right: 1rem;
+.demo-card__toolbar-icon {
+  font-size: 1.375rem;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.demo-card__title {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// The real app-user-avatar, only shrunk from its 50px so the mini toolbar
+// keeps the real toolbar's proportions — everything else is its own styling.
+.demo-card__avatar {
+  flex: none;
+
+  ::ng-deep .user-avatar__image {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
-.google {
-  margin: 1rem 0;
+.demo-card__body {
+  padding: 0.25rem 0 0;
+}
+
+// Category group: subheader + items + divider, like the real list view.
+.demo-group {
+  border-bottom: 1px solid $demo-divider;
+  animation: item-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{120 + $i * 90}ms;
+    }
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.demo-group__header {
+  padding: 0.625rem 1rem 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $demo-secondary;
+}
+
+.demo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+}
+
+// Material checkbox look: 18px square, 2px border, primary fill when checked.
+.demo-item__checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 0.125rem;
+  border: 2px solid $demo-secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+
+  mat-icon {
+    font-size: 0.875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+}
+
+.demo-item__name {
+  font-size: 1rem;
+  color: $demo-text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Age chip, as rendered for items that have been on the list a while.
+.demo-item__age {
+  flex: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.08);
+  color: $demo-text;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.demo-item__edit {
+  margin-left: auto;
+  flex: none;
+  color: $demo-hint;
+  font-size: 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+// The bread checks itself off after the card settles — the one moment of
+// theater on the page, showing another household member shopping "live".
+// As in the real app, a done item leaves the list, taking its now-empty
+// category with it.
+// Doubled class so this beats the .demo-group:nth-child() stagger rule, whose
+// single animation-delay would otherwise cycle onto group-out and collapse the
+// group immediately.
+.demo-group.demo-group--checking {
+  .demo-item__checkbox {
+    animation: check-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) 1900ms both;
+  }
+
+  overflow: hidden;
+  max-height: 5rem;
+  animation:
+    item-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both,
+    group-out 450ms cubic-bezier(0.4, 0, 0.2, 1) 2700ms forwards;
+}
+
+// The composer footer: outlined "Add to list ..." field + primary Add button.
+.demo-card__composer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem 0.75rem;
+  border-top: 1px solid $demo-divider;
+}
+
+.demo-card__input {
+  flex: 1;
+  height: 2.5rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 1px solid $demo-hint;
+  border-radius: 0.25rem;
+  color: $demo-hint;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.demo-card__add {
+  flex: none;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: 0.25rem;
+  background: $brand;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+// ----- Footer ----------------------------------------------------------------
+
+.hero__footer {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.hero__footer-link {
+  font-size: 0.8125rem;
+  color: $ink-soft;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ----- Motion ----------------------------------------------------------------
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: rotate(2deg) translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(2deg) translateY(0);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    background: transparent;
+    border-color: $demo-secondary;
+    color: transparent;
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    background: $brand;
+    border-color: $brand;
+    color: #ffffff;
+    transform: scale(1);
+  }
+}
+
+// A checked-off item leaves the list along with its empty category group.
+@keyframes group-out {
+  from {
+    opacity: 1;
+    max-height: 5rem;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-card,
+  .demo-group,
+  .demo-group.demo-group--checking,
+  .demo-group.demo-group--checking .demo-item__checkbox {
+    animation: none;
+  }
+
+  .google-button {
+    transition: none;
+  }
+}
+
+// ----- Responsive ------------------------------------------------------------
+
+@media (max-width: 860px) {
+  .hero__content {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2.5rem;
+    padding-top: clamp(1.5rem, 5vh, 3rem);
+  }
+
+  .hero__copy {
+    align-items: center;
+    text-align: center;
+    max-width: 26rem;
+  }
+
+  .hero__features {
+    align-items: flex-start;
+    margin-top: 1.75rem;
+  }
+
+  .demo-card {
+    width: min(19.5rem, 88vw);
+  }
 }
