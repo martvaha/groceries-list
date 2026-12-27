@@ -1,19 +1,24 @@
 import admin from 'firebase-admin';
 import crypto from 'crypto';
-import { onDocumentCreated, onDocumentWritten } from 'firebase-functions/v2/firestore';
+import { onDocumentCreated, onDocumentDeleted, onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { onCall, HttpsError } from 'firebase-functions/v2/https';
+import { onCall, onRequest, HttpsError } from 'firebase-functions/v2/https';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { sendMail } from './utils/email.js';
 import { getConfig } from './config.js';
+import { isAgentId, newAgentCredentials, type AgentData } from './agents.js';
+import { authenticateAgent } from './firestore-list.js';
+import { createMcpEndpoint } from './mcp.js';
 
 // Initialize Firebase Admin
 admin.initializeApp();
 
+const REGION = 'europe-north1';
+
 // Set global options for all functions
 // Enforce App Check for all callable functions to prevent abuse
 setGlobalOptions({
-  region: 'europe-north1',
+  region: REGION,
   enforceAppCheck: true,
 });
 
@@ -23,6 +28,7 @@ const MAX_INVITES_PER_BATCH = 10; // Maximum invites per request
 const INVITE_EXPIRY_DAYS = 7; // Days until invite expires
 const SOFT_DELETE_RETENTION_DAYS = 30; // Days to keep soft-deleted items
 const SIGN_IN_LINK_THROTTLE_SECONDS = 60; // Minimum seconds between sign-in link emails per invite
+const MAX_AGENT_NAME_LENGTH = 40;
 
 interface InviteData {
   to: string;
@@ -582,8 +588,8 @@ export const removeMember = onCall(async (request) => {
     throw new HttpsError('invalid-argument', 'listId and memberUid must be strings');
   }
 
-  if (!listId || !memberUid) {
-    throw new HttpsError('invalid-argument', 'listId and memberUid are required');
+  if (!listId || !memberUid || listId.includes('/') || memberUid.includes('/')) {
+    throw new HttpsError('invalid-argument', 'listId and memberUid must be single document IDs');
   }
 
   // Use a transaction to ensure atomic updates
@@ -625,22 +631,33 @@ export const removeMember = onCall(async (request) => {
       throw new HttpsError('permission-denied', 'Only the list owner can remove other members');
     }
 
-    // Cannot remove yourself if you're the only member
-    if (acl.length <= 1) {
+    // Cannot leave a list without people: an agent can neither open the app nor own a list
+    const people = acl.filter((uid) => !isAgentId(uid));
+    if (isRemovingSelf && people.length <= 1) {
       throw new HttpsError('failed-precondition', 'Cannot remove the last member. Delete the list instead.');
     }
 
     // 7. If owner is leaving, transfer ownership to next member
     let newOwner: string | null = null;
     if (isRemovingSelf && isOwner) {
-      newOwner = acl.find((uid) => uid !== memberUid) || null;
+      newOwner = people.find((uid) => uid !== memberUid) || null;
       if (!newOwner) {
         throw new HttpsError('failed-precondition', 'Cannot transfer ownership - no other members');
       }
     }
 
+    // An ACL can contain an ID copied from another list. Only revoke credentials issued here.
+    // A person takes along the agents they created: they may still have the tokens.
+    const tokens = await transaction.get(
+      db
+        .collection('agents')
+        .where('listId', '==', listId)
+        .where(isAgentId(memberUid) ? 'agentId' : 'createdBy', '==', memberUid),
+    );
+    const removedIds = new Set<string>([memberUid, ...tokens.docs.map((token) => token.get('agentId'))]);
+
     // 8. Build update data - compute new ACL manually for transaction
-    const newAcl = acl.filter((uid) => uid !== memberUid);
+    const newAcl = acl.filter((uid) => !removedIds.has(uid));
     const updateData: Record<string, any> = {
       acl: newAcl,
       modified: admin.firestore.FieldValue.serverTimestamp(),
@@ -650,11 +667,12 @@ export const removeMember = onCall(async (request) => {
       updateData.owner = newOwner;
     }
 
+    for (const token of tokens.docs) transaction.delete(token.ref);
+
     transaction.update(listRef, updateData);
 
-    // 9. Remove member info document
-    const memberInfoRef = db.collection(`lists/${listId}/members`).doc(memberUid);
-    transaction.delete(memberInfoRef);
+    // 9. Remove member info documents
+    for (const uid of removedIds) transaction.delete(listRef.collection('members').doc(uid));
 
     return {
       isRemovingSelf,
@@ -670,6 +688,94 @@ export const removeMember = onCall(async (request) => {
     newOwner: result.newOwner,
   };
 });
+
+// Callable function to give an agent, such as a voice assistant, access to one list.
+// The token is returned only here; Firestore keeps its hash.
+export const createAgent = onCall(async (request) => {
+  const db = admin.firestore();
+
+  if (!request.auth) {
+    throw new HttpsError('unauthenticated', 'User must be authenticated');
+  }
+
+  const currentUserId = request.auth.uid;
+  const { listId, name } = request.data as { listId: unknown; name: unknown };
+
+  if (typeof listId !== 'string' || !listId || listId.includes('/')) {
+    throw new HttpsError('invalid-argument', 'A single list ID is required');
+  }
+
+  const agentName = typeof name === 'string' ? name.trim() : '';
+  if (!agentName || agentName.length > MAX_AGENT_NAME_LENGTH) {
+    throw new HttpsError('invalid-argument', `name must have 1 to ${MAX_AGENT_NAME_LENGTH} characters`);
+  }
+
+  const { agentId, token, tokenHash } = newAgentCredentials();
+
+  await db.runTransaction(async (transaction) => {
+    const listRef = db.collection('lists').doc(listId);
+    const listData = (await transaction.get(listRef)).data() as ListData | undefined;
+
+    if (!listData) {
+      throw new HttpsError('not-found', 'List not found');
+    }
+
+    const acl = listData.acl || [];
+
+    // Only the owner can remove other members, so only the owner may add an agent
+    if (currentUserId !== (listData.owner || acl[0])) {
+      throw new HttpsError('permission-denied', 'Only the list owner can add agents');
+    }
+    if (acl.length >= MAX_ACL_SIZE) {
+      throw new HttpsError('resource-exhausted', `This list has reached the maximum of ${MAX_ACL_SIZE} members`);
+    }
+
+    const agent: AgentData = { agentId, listId, name: agentName, createdBy: currentUserId };
+    const member: MemberInfo = {
+      email: '',
+      displayName: agentName,
+      photoURL: null,
+      joinedAt: admin.firestore.Timestamp.now(),
+    };
+
+    transaction.update(listRef, {
+      acl: [...acl, agentId],
+      modified: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    transaction.set(listRef.collection('members').doc(agentId), member);
+    transaction.set(db.collection('agents').doc(tokenHash), {
+      ...agent,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+  });
+
+  console.log(`User ${currentUserId} added agent ${agentId} to list ${listId}`);
+
+  return { token, url: `https://${REGION}-${process.env.GCLOUD_PROJECT}.cloudfunctions.net/mcp` };
+});
+
+// MCP endpoint for agents. App Check covers callables only; here the bearer token is the protection.
+export const mcp = onRequest(
+  { invoker: 'public', maxInstances: 3, timeoutSeconds: 30 },
+  createMcpEndpoint(authenticateAgent),
+);
+
+export const onListDeleted = onDocumentDeleted(
+  { document: 'lists/{listId}', retry: true },
+  async (event) => {
+    // A delayed or repeated event must spare new agents if the list ID was reused.
+    const acl: unknown[] = event.data?.get('acl') ?? [];
+    const agentIds = new Set(acl.filter((uid) => typeof uid === 'string' && isAgentId(uid)));
+    if (!agentIds.size) return;
+
+    const db = admin.firestore();
+    const tokens = await db.collection('agents').where('listId', '==', event.params.listId).get();
+    await batchDelete(
+      db,
+      tokens.docs.filter((token) => agentIds.has(token.get('agentId'))),
+    );
+  },
+);
 
 // Helper to delete documents in batches (max 500 per batch)
 async function batchDelete(

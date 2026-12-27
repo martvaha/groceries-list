@@ -20,7 +20,7 @@
     <mat-list class="members-page__list">
       @for (memberUid of members; track memberUid) {
         <mat-list-item>
-          <mat-icon matListItemIcon>person</mat-icon>
+          <mat-icon matListItemIcon>{{ isAgent(memberUid) ? 'smart_toy' : 'person' }}</mat-icon>
           <span matListItemTitle>
             {{ getMemberLabel(memberUid) }}
             @if (memberUid === owner) {
@@ -110,6 +110,12 @@
         <mat-icon>arrow_back</mat-icon>
         <span i18n="@@common.backButton">Back</span>
       </a>
+      @if (isOwner) {
+        <button mat-stroked-button (click)="addAgent()" [disabled]="addingAgent()">
+          <mat-icon>smart_toy</mat-icon>
+          <span i18n="@@members.addAgent">Add agent</span>
+        </button>
+      }
       <a mat-flat-button color="primary" [routerLink]="['/home/share', listId]">
         <mat-icon>person_add</mat-icon>
         <span i18n="@@members.inviteMore">Invite More</span>

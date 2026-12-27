@@ -50,11 +50,14 @@ service cloud.firestore {
       // ACL members can read the list
       allow read: if signedIn() && request.auth.uid in resource.data.acl;
 
-      // ACL members can update, but cannot modify acl or owner fields (handled by Cloud Functions)
+      // ACL members can update, but cannot modify acl or owner fields (handled by Cloud Functions).
+      // Old lists have no owner field; their owner is the first ACL member, so nobody else can be set.
       allow update: if signedIn() &&
         request.auth.uid in resource.data.acl &&
         request.resource.data.acl == resource.data.acl &&
-        (!('owner' in resource.data) || request.resource.data.owner == resource.data.owner);
+        ('owner' in resource.data
+          ? request.resource.data.owner == resource.data.owner
+          : !('owner' in request.resource.data) || request.resource.data.owner == resource.data.acl[0]);
 
       // Only owner can delete the list
       allow delete: if signedIn() &&

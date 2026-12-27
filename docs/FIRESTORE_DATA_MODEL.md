@@ -9,7 +9,8 @@ This document describes the Firestore database structure for the Groceries List 
 ├── lists/{listId}                  # Shopping lists
 │   ├── items/{itemId}              # Items in the list (subcollection)
 │   └── groups/{groupId}            # Categories/groups (subcollection)
-└── invites/{inviteId}              # List sharing invitations
+├── invites/{inviteId}              # List sharing invitations
+└── agents/{tokenHash}              # Access of agents to one list each
 ```
 
 ## Collections
@@ -38,7 +39,7 @@ Stores shopping list documents.
 |-------|------|-------------|
 | `id` | `string` | Document ID |
 | `name` | `string` | List name |
-| `acl` | `string[]` | Array of user UIDs with access |
+| `acl` | `string[]` | Array of user UIDs with access, and of agent IDs (`agent_…`) |
 | `shared` | `boolean` | `true` if `acl.length > 1` |
 | `favorites` | `string[]` | UIDs of users who favorited this list |
 | `groupsOrder` | `string[]` | Ordered array of group IDs |
@@ -110,6 +111,24 @@ Stores pending list sharing invitations.
 - The `inviteId` serves as the share token
 
 **Access:** Any signed-in user can read/write.
+
+---
+
+### agents
+
+Lets an agent, such as a voice assistant, use one list through the `mcp` function.
+
+**Path:** `/agents/{tokenHash}`, where `tokenHash` is the SHA-256 of the agent's token. The token itself is not stored.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `agentId` | `string` | ID in the list's `acl` and `members`, starts with `agent_` |
+| `listId` | `string` | The only list that the token gives access to |
+| `name` | `string` | Name given by the list owner |
+| `createdBy` | `string` | UID of the list owner |
+| `createdAt` | `Timestamp` | Creation time |
+
+**Access:** Cloud Functions only.
 
 ---
 
@@ -235,6 +254,40 @@ Scheduled cleanup function that permanently deletes soft-deleted items and group
 2. Queries items/groups where `deleted == true` and `modified < 30 days ago`
 3. Permanently deletes matching documents
 
+### createAgent
+
+**Trigger:** callable, list owner only
+
+Adds an agent to the list's `acl` and `members`, and returns its token and the address of `mcp`. The token is returned only once. `removeMember` deletes the membership and the credential matching both `listId` and `agentId` in one transaction. When a person leaves or is removed, the agents they created go with them. An agent never becomes the owner of a list.
+
+### onListDeleted
+
+Deleting a list immediately blocks MCP authentication. A Firestore deletion trigger then deletes the credentials belonging to that list and its last known agents. Checking the deleted ACL protects newly issued credentials if a retry arrives after the list ID has been reused.
+
+### mcp
+
+**Trigger:** HTTP, `Authorization: Bearer <token>`
+
+[MCP](https://modelcontextprotocol.io) endpoint (stateless Streamable HTTP) for the list that the token belongs to:
+
+| Tool | Description |
+|------|-------------|
+| `list_items` | Items on the list now |
+| `list_known_items` | All items ever entered, with `onList`, and all categories. Agents can cache it |
+| `add_items` | Puts known items on the list. Names that are not known are returned, not created |
+| `remove_items` | Marks items as done |
+| `create_item` | Creates an item, with an existing category or none, and puts it on the list |
+
+Items are addressed by name, ignoring case.
+
+**Known limitation with concurrent edits.** Agents look up existing items by name and then update them by document ID without checking for intervening edits. If a member renames an item between those steps, the agent can mark the renamed item as done. Reactivating an item can also clear a description another member just added.
+
+To use it in Claude Code:
+
+```bash
+claude mcp add --transport http groceries <address> --header "Authorization: Bearer <token>"
+```
+
 ## TypeScript Interfaces
 
 ```typescript
@@ -285,3 +338,4 @@ interface Invite {
 | [group.service.ts](../packages/frontend/src/app/state/group/group.service.ts) | Group operations |
 | [firestore.rules](../firestore.rules) | Security rules |
 | [functions/src/index.ts](../packages/functions/src/index.ts) | Cloud Functions |
+| [functions/src/mcp.ts](../packages/functions/src/mcp.ts) | MCP tools for agents |

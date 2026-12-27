@@ -64,11 +64,13 @@
 
   &__actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: auto;
     padding-top: 1rem;
 
-    a {
+    a,
+    button {
       flex: 1;
       display: flex;
       align-items: center;

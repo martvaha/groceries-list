@@ -50,6 +50,7 @@ packages/
 | Command | Description |
 |---------|-------------|
 | `pnpm --filter functions build` | Build functions |
+| `pnpm --filter functions test` | Run the MCP endpoint tests |
 | `pnpm --filter functions watch` | Watch mode for development |
 | `pnpm emulators` | Run Firebase emulators locally |
 
