@@ -361,20 +361,36 @@
         </context-group>
       </trans-unit>
       <trans-unit id="listEdit.deleteTitle" datatype="html">
-        <source>Delete list</source>
-        <target>Kustuta nimekiri</target>
+        <source>Delete item</source>
+        <target>Kustuta toode</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-edit/list-edit.component.ts</context>
           <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="listEdit.deleteMessage" datatype="html">
-        <source>Are you sure you want to delete list &quot;<x id="PH" equiv-text="item.name"/>&quot;?</source>
-        <target>Oled sa kindel, et soovid nimekirja &quot;<x id="PH" equiv-text="list.name"/>&quot; kustutada?</target>
+        <source>Are you sure you want to delete item &quot;<x id="PH" equiv-text="item.name"/>&quot;?</source>
+        <target>Oled sa kindel, et soovid toote &quot;<x id="PH" equiv-text="item.name"/>&quot; kustutada?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/list-edit/list-edit.component.ts</context>
           <context context-type="linenumber">49</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="listEdit.rename" datatype="html">
+        <source>Rename item</source>
+        <target>Muuda toote nime</target>
+      </trans-unit>
+      <trans-unit id="listEdit.renameLabel" datatype="html">
+        <source>Rename <x id="PH" equiv-text="item.name"/></source>
+        <target>Muuda toote <x id="PH" equiv-text="item.name"/> nime</target>
+      </trans-unit>
+      <trans-unit id="listEdit.deleteLabel" datatype="html">
+        <source>Delete <x id="PH" equiv-text="item.name"/></source>
+        <target>Kustuta <x id="PH" equiv-text="item.name"/></target>
+      </trans-unit>
+      <trans-unit id="listEdit.groupFor" datatype="html">
+        <source>Group for <x id="INTERPOLATION" equiv-text="{{ item.name }}"/></source>
+        <target>Toote <x id="INTERPOLATION" equiv-text="{{ item.name }}"/> grupp</target>
       </trans-unit>
       <trans-unit id="invite.title" datatype="html">
         <source>List Invitation</source>

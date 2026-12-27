@@ -5,20 +5,20 @@
     <th i18n="@@common.group">Group</th>
     <th></th>
   </tr>
-  @for (item of items$ | async; track item; let i = $index) {
-    <tr class="list-edit_table-row">
+  @for (item of items$ | async; track item.id; let i = $index) {
+    <tr>
       <td>{{ i + 1 }}.</td>
-      <td>{{ item.name }}</td>
+      <td class="list-edit__name">{{ item.name }}</td>
       <td>
         <mat-select
           class="list-edit__item-group"
           placeholder="Pick group"
           i18n-placeholder="@@listEdit.pickGroup"
-          name="group"
+          aria-label="Group for {{ item.name }}"
+          i18n-aria-label="@@listEdit.groupFor"
           [value]="item.groupId"
-          (selectionChange)="onSelectionChange($event, item)"
-          >
-          @for (group of groups$ | async; track group) {
+          (selectionChange)="onSelectionChange($event, item)">
+          @for (group of groups$ | async; track group.id) {
             <mat-option [value]="group.id">
               {{ group.name }}
             </mat-option>
@@ -26,9 +26,26 @@
         </mat-select>
       </td>
       <td>
-        <button class="item-edit__delete" mat-icon-button (click)="deleteList(item)">
-          <mat-icon>delete</mat-icon>
-        </button>
+        <div class="list-edit__actions">
+          <button
+            mat-icon-button
+            color="primary"
+            [attr.aria-label]="renameLabel(item)"
+            matTooltip="Rename item"
+            i18n-matTooltip="@@listEdit.rename"
+            (click)="renameItem(item)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            class="list-edit__delete"
+            [attr.aria-label]="deleteLabel(item)"
+            matTooltip="Delete item"
+            i18n-matTooltip="@@listEdit.deleteTitle"
+            (click)="deleteItem(item)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
       </td>
     </tr>
   }
