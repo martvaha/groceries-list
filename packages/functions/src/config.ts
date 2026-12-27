@@ -42,6 +42,10 @@ const DEFAULT_APP_DOMAINS: Record<string, string> = {
   'groceries-list-dev': 'https://groceries-list-dev.web.app',
 };
 
+export function getAppDomain() {
+  return process.env.APP_DOMAIN ?? DEFAULT_APP_DOMAINS[process.env.GCLOUD_PROJECT ?? ''];
+}
+
 // Lazy-load and cache validated env to avoid failing during Firebase's analysis phase
 let cachedEnv: z.infer<typeof envSchema> | null = null;
 
@@ -71,8 +75,7 @@ export function getConfig() {
     sendEmailTo: env.EMAIL_TEST_RECIPIENT ? [env.EMAIL_TEST_RECIPIENT] : [],
     disableTemplateCache: env.NODE_ENV !== 'production',
     emailFrom: env.EMAIL_FROM,
-    baseDomain:
-      env.APP_DOMAIN ?? DEFAULT_APP_DOMAINS[env.GCLOUD_PROJECT ?? ''] ?? DEFAULT_APP_DOMAINS['groceries-list-production'],
+    baseDomain: getAppDomain() ?? DEFAULT_APP_DOMAINS['groceries-list-production'],
     adminUids: env.ADMIN_UIDS.split(',')
       .map((uid) => uid.trim())
       .filter(Boolean),

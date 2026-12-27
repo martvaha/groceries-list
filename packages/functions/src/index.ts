@@ -5,7 +5,7 @@ import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { onCall, onRequest, HttpsError } from 'firebase-functions/v2/https';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { sendMail } from './utils/email.js';
-import { getConfig } from './config.js';
+import { getAppDomain, getConfig } from './config.js';
 import { isAgentId, newAgentCredentials, type AgentData } from './agents.js';
 import { authenticateAgent } from './firestore-list.js';
 import { createMcpEndpoint } from './mcp.js';
@@ -710,6 +710,8 @@ export const createAgent = onCall(async (request) => {
     throw new HttpsError('invalid-argument', `name must have 1 to ${MAX_AGENT_NAME_LENGTH} characters`);
   }
 
+  const domain = getAppDomain() ?? `https://${REGION}-${process.env.GCLOUD_PROJECT}.cloudfunctions.net`;
+  const url = new URL('/mcp', domain).href;
   const { agentId, token, tokenHash } = newAgentCredentials();
 
   await db.runTransaction(async (transaction) => {
@@ -751,7 +753,7 @@ export const createAgent = onCall(async (request) => {
 
   console.log(`User ${currentUserId} added agent ${agentId} to list ${listId}`);
 
-  return { token, url: `https://${REGION}-${process.env.GCLOUD_PROJECT}.cloudfunctions.net/mcp` };
+  return { token, url };
 });
 
 // MCP endpoint for agents. App Check covers callables only; here the bearer token is the protection.
